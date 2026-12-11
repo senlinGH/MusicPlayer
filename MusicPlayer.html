@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <audio src="../music/01. Grace.mp3" id="myAudio"></audio>
+    <audio src="./music/01. Grace.mp3" id="myAudio"></audio>
 
     <div class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
         <!-- 播放器主卡片 -->
@@ -22,8 +22,8 @@
 
             <!-- 頂部機關 Logo 與標題區 -->
             <div class="player-header d-flex align-items-center mb-3 px-2">
-                <!-- 左側 Logo 圖片 (假設您的 logo 檔放在與音樂或專案相關的路徑，此處以 ../music/logo.png 或對應路徑為例) -->
-                <img src="../logo/logo.png" alt="勞動部勞動力發展署 Logo" class="brand-logo me-2">
+                <!-- 左側 Logo 圖片 (假設您的 logo 檔放在與音樂或專案相關的路徑，此處以 ./music/logo.png 或對應路徑為例) -->
+                <img src="./logo/logo.png" alt="勞動部勞動力發展署 Logo" class="brand-logo me-2">
                 
                 <!-- 右側中英文雙行文字 -->
                 <div class="brand-text-group">
@@ -34,7 +34,7 @@
 
             <!-- 專輯封面圖片區 -->
             <div class="album-art-wrapper mx-auto mb-3 shadow">
-                <img src="../music/cover.jpg" alt="專輯封面" class="album-cover-img">
+                <img src="./music/cover.jpg" alt="專輯封面" class="album-cover-img">
             </div>
 
             <!-- 歌曲資訊與狀態 -->
@@ -90,16 +90,16 @@
             <!-- 播放清單區 -->
             <div class="playlist-wrapper">
                 <select id="musicList" class="form-select apple-playlist" onchange="changeMusic()" multiple>
-                    <option value="../music/01. Grace.mp3" selected>01. Grace</option>
-                    <option value="../music/02. Bruises.mp3">02. Bruises</option>
-                    <option value="../music/03. Hold Me While You Wait.mp3">03. Hold Me While You Wait</option>
-                    <option value="../music/04. Someone You Loved.mp3">04. Someone You Loved</option>
-                    <option value="../music/05. Maybe.mp3">05. Maybe</option>
-                    <option value="../music/06. Forever.mp3">06. Forever</option>
-                    <option value="../music/07. One.mp3">07. One</option>
-                    <option value="../music/08. Don't Get Me Wrong.mp3">08. Don't Get Me Wrong</option>
-                    <option value="../music/09. Hollywood.mp3">09. Hollywood</option>
-                    <option value="../music/10. Lost on You.mp3">10. Lost on You</option>
+                    <option value="./music/01. Grace.mp3" selected>01. Grace</option>
+                    <option value="./music/02. Bruises.mp3">02. Bruises</option>
+                    <option value="./music/03. Hold Me While You Wait.mp3">03. Hold Me While You Wait</option>
+                    <option value="./music/04. Someone You Loved.mp3">04. Someone You Loved</option>
+                    <option value="./music/05. Maybe.mp3">05. Maybe</option>
+                    <option value="./music/06. Forever.mp3">06. Forever</option>
+                    <option value="./music/07. One.mp3">07. One</option>
+                    <option value="./music/08. Don't Get Me Wrong.mp3">08. Don't Get Me Wrong</option>
+                    <option value="./music/09. Hollywood.mp3">09. Hollywood</option>
+                    <option value="./music/10. Lost on You.mp3">10. Lost on You</option>
                 </select>
             </div>
         </div>
