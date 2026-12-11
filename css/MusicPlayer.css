@@ -1,0 +1,355 @@
+:root {
+    --apple-red: #fa243c;
+    --apple-red-hover: #d91b30;
+    --apple-bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --slider-track: #e5e5ea;
+}
+
+body {
+    background: var(--apple-bg-gradient);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* 主播放器卡片 - 毛玻璃質感 */
+#controlPanel {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* 專輯封面容器外框 */
+.album-art-wrapper {
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden; /* 確保圖片不會超出圓角邊界 */
+    background-color: #f0f0f0; /* 如果圖片載入失敗時的底色 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.album-art-wrapper:hover {
+    transform: scale(1.03);
+}
+
+/* 專輯封面圖片本身 */
+.album-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 讓圖片自動等比例填滿容器，不變形 */
+}
+
+/* 歌曲資訊區 */
+/* 1. 狀態文字容器：預留固定高度，避免「正在播放」出現或消失時版面跳動 */
+#infoPanel {
+    min-height: 28px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+/* 2. 進度條下方時間容器：預留固定高度，避免按下停止清空時間時高度縮水 */
+.time-labels {
+    min-height: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 滑桿共用樣式 (進度條 & 音量條) */
+.apple-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--slider-track);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    transition: height 0.15s ease;
+}
+
+.apple-slider:hover {
+    height: 8px;
+}
+
+/* 進度條滑塊 */
+#progressBar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--apple-red);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(250, 36, 60, 0.4);
+    transition: transform 0.15s ease;
+}
+
+#progressBar::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+#progressBar::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: var(--apple-red);
+    cursor: pointer;
+}
+
+/* 控制按鈕區 */
+#funButton > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+#funButton > span:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--apple-red);
+}
+
+#funButton > span:active {
+    transform: scale(0.92);
+}
+
+/* 中央大播放鍵 (保留 webdings 相容你的 JS) */
+#funButton > span#btnPlay {
+    font-family: webdings;
+    width: 60px;
+    height: 60px;
+    font-size: 2.2rem;
+    background-color: var(--apple-red);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(250, 36, 60, 0.35);
+}
+
+#funButton > span#btnPlay:hover {
+    background-color: var(--apple-red-hover);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* 音量控制區微調 */
+.mute-btn {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.mute-btn:hover {
+    color: var(--text-primary);
+}
+
+#volRangeBar {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: rgb(210, 210, 210); /* 預設淺灰背景 */
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+}
+
+#volRangeBar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#volRangeBar::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+#volRangeBar::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+/* 播放清單美化 */
+.playlist-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+#musicList {
+    width: 100%;
+    height: 165px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 6px;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+#musicList:focus {
+    border-color: var(--apple-red);
+    box-shadow: 0 0 0 3px rgba(250, 36, 60, 0.15);
+}
+
+#musicList option {
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+#musicList option:hover {
+    background-color: rgba(250, 36, 60, 0.08);
+}
+
+/* 選中歌曲的高亮樣式 */
+#musicList option:checked {
+    background: var(--apple-red) linear-gradient(0deg, var(--apple-red) 0%, var(--apple-red) 100%);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* 自訂播放清單捲軸 (Chrome / Edge / Safari) */
+#musicList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#musicList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#musicList::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+#musicList::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* 音量左右兩側喇叭圖示樣式 */
+.volume-icon {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+}
+
+/* 讓左側暫不使用的靜音圖示不呈現可點擊狀態 */
+.volume-icon.disabled-mute {
+    cursor: default;
+    opacity: 0.8;
+}
+
+/* 右側有聲喇叭可以保留 hover 效果或維持原樣 */
+.volume-icon:not(.disabled-mute):hover {
+    color: var(--text-primary);
+}
+
+.status-text {
+    display: inline-block;
+    min-height: 1.75rem; /* 預留文字高度，避免出現文字時版面跳動 */
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* 循環按鈕未啟用時的預設顏色（稍微淡一點，區分狀態） */
+#btnRepeat {
+    color: #9e9e9e;
+    transition: all 0.2s ease;
+}
+
+#btnRepeat:hover {
+    color: #333333;
+}
+
+/* 循環按鈕啟用時（全部循環 / 單曲循環）的點亮狀態 */
+#btnRepeat.active-mode {
+    color: #fa243c;
+    background-color: rgba(250, 36, 60, 0.1);
+    border-radius: 50%;
+}
+
+/* 頂部機關標頭容器 */
+.player-header {
+    padding-top: 6px;
+    padding-bottom: 16px;
+}
+
+/* 品牌 Logo 圖片大小與圓角設定 */
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* 品牌文字群組 */
+.brand-text-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 中文主標題 */
+.brand-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+/* 英文副標題 */
+.brand-subtitle {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.6px;
+    margin-top: 3px;
+}
